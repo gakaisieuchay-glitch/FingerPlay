@@ -8,18 +8,19 @@ Control an Android phone from a Windows PC with a keyboard and mouse. FingerPlay
 
 The screenshot uses a mock phone display for testing. The control overlay is rendered by FingerPlay; it is not a screenshot of live gameplay.
 
-## Download the Windows build (for users)
+## Download the Windows build (no sign-in required)
 
-You do **not** need to clone the source code, install Rust, or compile the program yourself.
+You do **not** need to clone the source code, install Rust, compile the program, or sign in to GitHub.
 
-1. Sign in to GitHub. GitHub requires users to be signed in and have read access to download workflow artifacts.
-2. Open [FingerPlay Windows Build runs](https://github.com/gakaisieuchay-glitch/FingerPlay/actions/workflows/windows.yml).
-3. Select the latest `windows-build` run with a green **Success** check. The [first successful build](https://github.com/gakaisieuchay-glitch/FingerPlay/actions/runs/51990951353) is also available.
-4. Scroll to **Artifacts** and click **fingerplay-windows**.
-5. Extract the downloaded ZIP.
-6. Copy **all extracted files** next to `adb.exe` (for example, into your scrcpy folder). Do not copy only `fingerplay.exe`; the launch scripts and license files are included in the package.
+1. Open [FingerPlay Releases](https://github.com/gakaisieuchay-glitch/FingerPlay/releases).
+2. Select the newest **FingerPlay Windows preview** at the top of the page. It is marked **Pre-release** because the project is still experimental.
+3. Under **Assets**, download **fingerplay-windows.zip**. Do not choose the **Source code** archives.
+4. Extract the ZIP.
+5. Copy **all extracted files** next to `adb.exe` (for example, into your scrcpy folder). Do not copy only `fingerplay.exe`; the launch scripts and license files are included in the package.
 
-Do not download an artifact from a **Failed** or **Cancelled** run. Actions artifacts are temporary and are deleted after their retention period (90 days by default). For a long-term download, use the repository's [Releases](https://github.com/gakaisieuchay-glitch/FingerPlay/releases) page when a release is published. See [GitHub's artifact download guide](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts).
+A new public Windows preview is published whenever a push to `main` passes the Windows tests and build. If a build fails, the previous release remains available.
+
+> **Note:** A successful Windows build does not prove compatibility with every Android phone or game. This is experimental software; see the project status in [README.md](README.md).
 
 ## Quick start
 
@@ -39,7 +40,7 @@ Install Rust via [rustup.rs](https://rustup.rs) and the Visual Studio C++ Build 
 build-windows.bat
 ```
 
-The Windows GitHub Actions workflow runs `cargo test --release` and `cargo build --release`, then uploads a `fingerplay-windows` artifact. Pushing a `v*` tag also creates a GitHub Release.
+The Windows GitHub Actions workflow runs `cargo test --locked --release` and `cargo build --locked --release`, uploads a temporary Actions artifact, and publishes a public Windows preview release after successful builds on `main`. Pushing a `v*` tag creates a versioned GitHub Release.
 
 ## License
 
