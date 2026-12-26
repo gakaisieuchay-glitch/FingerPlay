@@ -21,18 +21,22 @@ FingerPlay sử dụng **scrcpy server 3.3.4** được nhúng trong chương tr
 
 ## Tải và cài đặt
 
-### Cách 1 — tải bản Windows do GitHub Actions build
+### Cách 1 — tải bản Windows có sẵn (dành cho người dùng)
 
-Sau khi mã nguồn được đẩy lên GitHub:
+Bạn **không cần tải mã nguồn, cài Rust hay tự build**. Chỉ cần tải gói ZIP đã được GitHub build sẵn.
 
-1. Mở trang repository FingerPlay trên GitHub.
-2. Chọn tab **Actions**.
-3. Mở lần chạy workflow **windows-build** mới nhất có dấu kiểm xanh **Success**.
-4. Ở cuối trang kết quả, vào mục **Artifacts** và tải `fingerplay-windows`.
-5. Giải nén tệp ZIP vừa tải. Trong đó có `fingerplay.exe` và các tệp `chay-*.bat`.
-6. Chép **toàn bộ các tệp đã giải nén** vào thư mục có `adb.exe` (ví dụ thư mục scrcpy của bạn).
+1. Đăng nhập tài khoản GitHub. Vì GitHub yêu cầu người dùng đã đăng nhập và có quyền đọc repository mới tải được Actions artifact.
+2. Mở [danh sách Windows Build của FingerPlay](https://github.com/gakaisieuchay-glitch/FingerPlay/actions/workflows/windows.yml).
+3. Chọn lần chạy mới nhất có dấu kiểm xanh **Success** và tên workflow **windows-build**. Bạn cũng có thể mở [lần build thành công đầu tiên](https://github.com/gakaisieuchay-glitch/FingerPlay/actions/runs/51990951353).
+4. Trong trang kết quả, kéo xuống phần **Artifacts**.
+5. Nhấn **fingerplay-windows** để tải file ZIP về máy tính.
+6. Nhấp chuột phải vào ZIP → **Extract All… / Giải nén tất cả**.
+7. Mở thư mục vừa giải nén. Kiểm tra có `fingerplay.exe` và các tệp `chay-*.bat`.
+8. Chép **toàn bộ nội dung đã giải nén** vào thư mục đang có `adb.exe` (ví dụ thư mục scrcpy). Không chỉ chép riêng `fingerplay.exe`, vì các file chạy nhanh và giấy phép cũng nằm trong gói.
 
-Không tải artifact của lần chạy có trạng thái Failed. Nếu chưa có lần chạy thành công, xem [Build từ mã nguồn](#build-từ-mã-nguồn).
+**Chọn đúng bản:** chỉ tải artifact của lần chạy có dấu kiểm xanh **Success**. Không tải bản của lần chạy **Failed** hoặc **Cancelled**. Nếu không thấy mục Artifacts, hãy kiểm tra lần chạy đó đã hoàn tất và thành công chưa.
+
+> **Lưu ý về thời hạn:** file trong mục Actions là *artifact tạm thời*, không phải bản phát hành vĩnh viễn. GitHub tự xóa artifact khi hết thời hạn lưu trữ (mặc định 90 ngày). Khi có bản phát hành ổn định, hãy kiểm tra mục [Releases](https://github.com/gakaisieuchay-glitch/FingerPlay/releases) để tải bản được đóng gói lâu dài. Xem [tài liệu GitHub về tải workflow artifacts](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts).
 
 ### Cách 2 — tự build trên Windows
 
@@ -182,8 +186,8 @@ Chạy `fingerplay.exe --init fps` hoặc `fingerplay.exe --init moba` để t�
 ## Tình trạng kiểm thử
 
 - Mã nguồn hiện có **58 test case Rust**. Tài liệu dự án ghi nhận các bài kiểm thử trước đó chạy trên Linux với điện thoại giả lập sử dụng giao thức scrcpy 3.3.4.
-- **Chưa xác nhận build Windows thành công ở phiên bản mã nguồn này.** Workflow GitHub Actions `windows-build` được cấu hình để chạy test và build `fingerplay.exe` trên máy Windows của GitHub mỗi khi push lên nhánh `main`, hoặc khi chạy thủ công.
-- Chưa xác nhận hoạt động trên điện thoại thật và các game thật; gõ tiếng Việt qua IME, tự xoay cửa sổ, toàn màn hình và âm thanh thật cũng cần kiểm thử thêm.
+- **Đã xác nhận kiểm thử và build Windows thành công trên GitHub Actions.** Lần chạy [windows-build #1](https://github.com/gakaisieuchay-glitch/FingerPlay/actions/runs/51990951353) đã chạy test, biên dịch `fingerplay.exe`, đóng gói và tải artifact `fingerplay-windows` thành công.
+- Việc build thành công không thay thế kiểm thử thiết bị: **chưa xác nhận hoạt động trên điện thoại Android thật và game thật**. Gõ tiếng Việt qua IME, tự xoay cửa sổ, toàn màn hình và âm thanh thực tế vẫn cần kiểm tra thêm.
 - Một số trò chơi có thể phát hiện USB debugging / môi trường giả lập và từ chối chạy. Hãy tuân thủ điều khoản của trò chơi và tự cân nhắc trước khi sử dụng.
 
 Đây là bản thử nghiệm, không cam kết tương thích với mọi điện thoại hoặc game. Vui lòng tạo Issue trên GitHub kèm log, phiên bản Android, model điện thoại và cách tái hiện lỗi; không đính kèm mật khẩu, token hoặc dữ liệu cá nhân.
