@@ -21,22 +21,20 @@ FingerPlay sử dụng **scrcpy server 3.3.4** được nhúng trong chương tr
 
 ## Tải và cài đặt
 
-### Cách 1 — tải bản Windows có sẵn (dành cho người dùng)
+### Cách 1 — tải bản Windows có sẵn (không cần đăng nhập)
 
-Bạn **không cần tải mã nguồn, cài Rust hay tự build**. Chỉ cần tải gói ZIP đã được GitHub build sẵn.
+Bạn **không cần tải mã nguồn, cài Rust, tự build hoặc đăng nhập GitHub**. Bản Windows được đóng gói thành ZIP và đăng công khai sau khi GitHub Actions kiểm thử và build thành công.
 
-1. Đăng nhập tài khoản GitHub. Vì GitHub yêu cầu người dùng đã đăng nhập và có quyền đọc repository mới tải được Actions artifact.
-2. Mở [danh sách Windows Build của FingerPlay](https://github.com/gakaisieuchay-glitch/FingerPlay/actions/workflows/windows.yml).
-3. Chọn lần chạy mới nhất có dấu kiểm xanh **Success** và tên workflow **windows-build**. Bạn cũng có thể mở [lần build thành công đầu tiên](https://github.com/gakaisieuchay-glitch/FingerPlay/actions/runs/51990951353).
-4. Trong trang kết quả, kéo xuống phần **Artifacts**.
-5. Nhấn **fingerplay-windows** để tải file ZIP về máy tính.
-6. Nhấp chuột phải vào ZIP → **Extract All… / Giải nén tất cả**.
-7. Mở thư mục vừa giải nén. Kiểm tra có `fingerplay.exe` và các tệp `chay-*.bat`.
-8. Chép **toàn bộ nội dung đã giải nén** vào thư mục đang có `adb.exe` (ví dụ thư mục scrcpy). Không chỉ chép riêng `fingerplay.exe`, vì các file chạy nhanh và giấy phép cũng nằm trong gói.
+1. Mở trang [FingerPlay Releases — tải bản Windows](https://github.com/gakaisieuchay-glitch/FingerPlay/releases).
+2. Chọn bản **FingerPlay Windows preview** mới nhất (bản mới nhất nằm ở phía trên; có nhãn **Pre-release** vì dự án vẫn đang thử nghiệm).
+3. Trong mục **Assets**, nhấn **fingerplay-windows.zip** để tải. Không cần chọn các tệp **Source code**.
+4. Nhấp chuột phải vào ZIP → **Extract All… / Giải nén tất cả**.
+5. Mở thư mục vừa giải nén. Kiểm tra có `fingerplay.exe` và các tệp `chay-*.bat`.
+6. Chép **toàn bộ nội dung đã giải nén** vào thư mục đang có `adb.exe` (ví dụ thư mục scrcpy). Không chỉ chép riêng `fingerplay.exe`, vì các file chạy nhanh và giấy phép cũng nằm trong gói.
 
-**Chọn đúng bản:** chỉ tải artifact của lần chạy có dấu kiểm xanh **Success**. Không tải bản của lần chạy **Failed** hoặc **Cancelled**. Nếu không thấy mục Artifacts, hãy kiểm tra lần chạy đó đã hoàn tất và thành công chưa.
+**Khi nào có bản mới?** Mỗi lần có commit mới trên nhánh `main`, GitHub Actions sẽ chạy test và build Windows. Chỉ khi build thành công, một bản **Windows preview** mới được tạo trong Releases. Nếu lần build thất bại, bản phát hành cũ vẫn còn để tải.
 
-> **Lưu ý về thời hạn:** file trong mục Actions là *artifact tạm thời*, không phải bản phát hành vĩnh viễn. GitHub tự xóa artifact khi hết thời hạn lưu trữ (mặc định 90 ngày). Khi có bản phát hành ổn định, hãy kiểm tra mục [Releases](https://github.com/gakaisieuchay-glitch/FingerPlay/releases) để tải bản được đóng gói lâu dài. Xem [tài liệu GitHub về tải workflow artifacts](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts).
+> **Lưu ý:** Đây là bản thử nghiệm. Build Windows thành công chưa chứng minh chương trình tương thích với mọi điện thoại Android hoặc mọi game. Xem mục [Tình trạng kiểm thử](#tình-trạng-kiểm-thử).
 
 ### Cách 2 — tự build trên Windows
 
@@ -194,7 +192,7 @@ Chạy `fingerplay.exe --init fps` hoặc `fingerplay.exe --init moba` để t�
 
 ## Đưa dự án lên GitHub
 
-Xem hướng dẫn tạo repository công khai và kích hoạt build tại [`docs/PUBLISHING.md`](docs/PUBLISHING.md). Sau lần push đầu tiên lên nhánh `main`, workflow Windows sẽ tự chạy và đính kèm ZIP build vào phần Artifacts của lần chạy đó.
+Xem hướng dẫn tạo repository công khai và kích hoạt build tại [`docs/PUBLISHING.md`](docs/PUBLISHING.md). Sau mỗi lần push lên nhánh `main`, workflow Windows sẽ tự chạy test, build và tạo một bản Windows preview công khai trong [Releases](https://github.com/gakaisieuchay-glitch/FingerPlay/releases) nếu thành công.
 
 ## Giấy phép và ghi công
 
