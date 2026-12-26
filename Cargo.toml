@@ -1,0 +1,28 @@
+[package]
+name = "fingerplay"
+version = "0.1.0"
+edition = "2021"
+description = "Mirror and control an Android phone from a PC: keyboard/mouse as fingers, custom key maps for any game, built on the scrcpy 3.3.4 server"
+license = "Apache-2.0"
+
+[dependencies]
+anyhow = "1"
+arboard = { version = "3.7", default-features = false }
+cpal = { version = "0.18", optional = true }
+font8x8 = "0.3.1"
+openh264 = "0.9"
+serde = { version = "1", features = ["derive"] }
+softbuffer = "0.4"
+toml = "1"
+winit = "0.30"
+
+[features]
+default = ["audio"]
+# Forward the phone's audio (Android 11+) to the PC speakers.
+audio = ["dep:cpal"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

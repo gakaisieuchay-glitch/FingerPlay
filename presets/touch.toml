@@ -1,0 +1,28 @@
+# Plain mirroring: the mouse is one finger and the keyboard types into the phone.
+# Good for YouTube, browsers, messaging and any app without a custom layout.
+# Press F1 to switch to GAME mode if you add [[bind]] entries below.
+name = "touch"
+
+[touch]
+right_click = "none"   # "none", "back", "home" or "recents"
+middle_click = "none"
+esc = "back"           # "back", "escape" or "none"
+wheel = "scroll"       # "scroll" or "swipe" (use "swipe" for apps that ignore scroll events)
+swipe_len = 0.12
+
+# Every shortcut can be changed or set to "none".
+[hotkeys]
+toggle_game = "F1"
+chat = "F2"
+edit = "F3"
+overlay = "F4"
+reload = "F5"
+back = "F6"
+home = "F7"
+recents = "F8"
+notifications = "F9"
+volume_down = "F10"
+volume_up = "F11"
+display_off = "F12"
+rotate = "none"
+quit = "none"

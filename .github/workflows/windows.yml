@@ -1,0 +1,55 @@
+name: windows-build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Test and build on Windows
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run tests
+        run: cargo test --locked --release
+
+      - name: Build executable
+        run: cargo build --locked --release
+
+      - name: Collect distribution files
+        shell: cmd
+        run: |
+          mkdir dist
+          copy target\release\fingerplay.exe dist\
+          copy scripts\*.bat dist\
+          copy LICENSE dist\
+          copy NOTICE dist\
+
+      - name: Create ZIP archive
+        shell: pwsh
+        run: Compress-Archive -Path dist\* -DestinationPath fingerplay-windows.zip
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: fingerplay-windows
+          path: fingerplay-windows.zip
+          if-no-files-found: error
+
+      - name: Publish GitHub Release for version tags
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: gh release create "$TAG_NAME" fingerplay-windows.zip --generate-notes --title "FingerPlay $TAG_NAME"

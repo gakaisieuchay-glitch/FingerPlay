@@ -1,0 +1,5 @@
+FingerPlay bundles the scrcpy server (assets/scrcpy-server-v3.3.4), which is part of
+scrcpy by Genymobile, licensed under the Apache License 2.0 (assets/LICENSE-scrcpy).
+https://github.com/Genymobile/scrcpy
+FingerPlay is a project by gakai, built with the help of AI (Claude), released under Apache-2.0 (see LICENSE).
+It uses OpenH264 (Cisco, BSD-2-Clause) for video decoding.

@@ -1,0 +1,106 @@
+# Lien Quan Mobile / Arena of Valor / Mobile Legends style MOBA.
+#
+# Positions are FRACTIONS of the phone screen ([0,0] top-left, [1,1] bottom-right).
+# They are only a starting point: every player sets the HUD differently.
+# Press F3 in the window and drag the markers onto your real buttons.
+name = "moba"
+
+[game]
+capture_mouse = false      # keep the cursor: it is your finger for the shop, minimap, targets...
+confine_cursor = true
+free_cursor_touch = true   # left click = finger on any spot that has no binding
+
+# Move with W A S D.
+[[bind]]
+type = "joystick"
+up = "W"
+down = "S"
+left = "A"
+right = "D"
+pos = [0.13, 0.70]
+radius = 0.12
+
+# Basic attack: hold Space.
+[[bind]]
+type = "button"
+key = "Space"
+pos = [0.89, 0.79]
+
+# Skills: hold the key, aim with the mouse (the finger follows the cursor
+# around your hero), release to cast. `origin` is where your hero stands.
+[[bind]]
+type = "aim"
+key = "Q"
+pos = [0.77, 0.85]
+radius = 0.12
+mode = "cursor"
+origin = [0.5, 0.5]
+gain = 0.5
+
+[[bind]]
+type = "aim"
+key = "E"
+pos = [0.80, 0.66]
+radius = 0.12
+mode = "cursor"
+origin = [0.5, 0.5]
+gain = 0.5
+
+[[bind]]
+type = "aim"
+key = "R"
+pos = [0.90, 0.57]
+radius = 0.12
+mode = "cursor"
+origin = [0.5, 0.5]
+gain = 0.5
+
+# Summoner spells, recall, heal: quick taps.
+[[bind]]
+type = "button"
+key = "F"
+pos = [0.69, 0.90]
+hold = false
+
+[[bind]]
+type = "button"
+key = "V"
+pos = [0.62, 0.90]
+hold = false
+
+[[bind]]
+type = "button"
+key = "B"
+pos = [0.55, 0.90]
+hold = false
+
+[[bind]]
+type = "button"
+key = "C"
+pos = [0.48, 0.90]
+hold = false
+
+# Quick chat / signals.
+[[bind]]
+type = "button"
+key = "1"
+pos = [0.95, 0.30]
+hold = false
+
+[[bind]]
+type = "button"
+key = "2"
+pos = [0.95, 0.38]
+hold = false
+
+# Enter: tap the chat button, then type; Enter sends and returns to the game.
+[[bind]]
+type = "chat"
+key = "Enter"
+pos = [0.33, 0.93]
+
+# Esc: Android Back (pause / close menus).
+[[bind]]
+type = "android_key"
+key = "Esc"
+android = "BACK"

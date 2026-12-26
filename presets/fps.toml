@@ -1,0 +1,114 @@
+# Shooters: Free Fire, PUBG Mobile, Call of Duty Mobile and similar.
+#
+# Positions are FRACTIONS of the phone screen ([0,0] top-left, [1,1] bottom-right) and
+# are only a starting point: every player lays the HUD out differently.
+# Press F3 in the window and drag the markers onto your real buttons.
+name = "fps"
+
+[game]
+capture_mouse = true       # mouse aims; F1 gives the cursor back for menus
+confine_cursor = true
+free_cursor_touch = false
+sensitivity = 1.0
+
+[[bind]]
+type = "joystick"
+up = "W"
+down = "S"
+left = "A"
+right = "D"
+pos = [0.15, 0.68]
+radius = 0.12
+
+# Aim with the mouse.
+[[bind]]
+type = "look"
+pos = [0.72, 0.42]
+radius = 0.22
+sensitivity = 1.0
+idle_ms = 100
+
+# Left mouse button: fire (hold).
+[[bind]]
+type = "button"
+key = "MouseLeft"
+pos = [0.90, 0.60]
+
+# Right mouse button: scope / aim down sights (toggle).
+[[bind]]
+type = "button"
+key = "MouseRight"
+pos = [0.80, 0.45]
+toggle = true
+
+[[bind]]
+type = "button"
+key = "Space"
+pos = [0.94, 0.80]
+hold = false
+
+[[bind]]
+type = "button"
+key = "C"
+pos = [0.86, 0.90]
+hold = false
+
+[[bind]]
+type = "button"
+key = "Z"
+pos = [0.94, 0.92]
+hold = false
+
+[[bind]]
+type = "button"
+key = "R"
+pos = [0.75, 0.88]
+hold = false
+
+# Weapons, grenade, heal / items.
+[[bind]]
+type = "button"
+key = "1"
+pos = [0.55, 0.92]
+hold = false
+
+[[bind]]
+type = "button"
+key = "2"
+pos = [0.62, 0.92]
+hold = false
+
+[[bind]]
+type = "button"
+key = "G"
+pos = [0.40, 0.92]
+hold = false
+
+[[bind]]
+type = "button"
+key = "H"
+pos = [0.33, 0.92]
+hold = false
+
+[[bind]]
+type = "button"
+key = "F"
+pos = [0.68, 0.70]
+hold = false
+
+# Map and chat.
+[[bind]]
+type = "button"
+key = "M"
+pos = [0.10, 0.08]
+hold = false
+
+[[bind]]
+type = "chat"
+key = "Enter"
+pos = [0.30, 0.10]
+
+[[bind]]
+type = "android_key"
+key = "Esc"
+android = "BACK"

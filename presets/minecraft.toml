@@ -1,0 +1,125 @@
+# Minecraft (Bedrock / Pocket Edition) on Android.
+#
+# In the game: Settings > Controls > Touch controls > "Joystick" style works best.
+# Positions are FRACTIONS of the phone screen ([0,0] top-left, [1,1] bottom-right) and
+# are only a starting point. Press F3 in the window and drag the markers onto your buttons.
+name = "minecraft"
+
+[game]
+capture_mouse = true       # mouse turns the camera; F1 gives the cursor back
+confine_cursor = true
+free_cursor_touch = false
+sensitivity = 1.0
+
+# Walk with W A S D.
+[[bind]]
+type = "joystick"
+up = "W"
+down = "S"
+left = "A"
+right = "D"
+pos = [0.14, 0.72]
+radius = 0.10
+
+# Camera: move the mouse. Holding the left mouse button keeps a finger pressed
+# while you look, which is how you mine / attack.
+[[bind]]
+type = "look"
+pos = [0.70, 0.45]
+radius = 0.22
+sensitivity = 1.0
+idle_ms = 120
+hold_key = "MouseLeft"
+
+# Right click: place a block / use an item (a tap at the crosshair).
+[[bind]]
+type = "button"
+key = "MouseRight"
+pos = [0.5, 0.5]
+hold = false
+
+# Jump (hold) and sneak (press to toggle).
+[[bind]]
+type = "button"
+key = "Space"
+pos = [0.90, 0.70]
+
+[[bind]]
+type = "button"
+key = "Shift"
+pos = [0.82, 0.82]
+toggle = true
+
+# Hotbar: keys 1 to 9.
+[[bind]]
+type = "button"
+key = "1"
+pos = [0.3225, 0.93]
+hold = false
+
+[[bind]]
+type = "button"
+key = "2"
+pos = [0.3675, 0.93]
+hold = false
+
+[[bind]]
+type = "button"
+key = "3"
+pos = [0.4125, 0.93]
+hold = false
+
+[[bind]]
+type = "button"
+key = "4"
+pos = [0.4575, 0.93]
+hold = false
+
+[[bind]]
+type = "button"
+key = "5"
+pos = [0.5025, 0.93]
+hold = false
+
+[[bind]]
+type = "button"
+key = "6"
+pos = [0.5475, 0.93]
+hold = false
+
+[[bind]]
+type = "button"
+key = "7"
+pos = [0.5925, 0.93]
+hold = false
+
+[[bind]]
+type = "button"
+key = "8"
+pos = [0.6375, 0.93]
+hold = false
+
+[[bind]]
+type = "button"
+key = "9"
+pos = [0.6825, 0.93]
+hold = false
+
+# Inventory.
+[[bind]]
+type = "button"
+key = "E"
+pos = [0.72, 0.93]
+hold = false
+
+# T: tap the chat button, type, Enter sends and returns to the game.
+[[bind]]
+type = "chat"
+key = "T"
+pos = [0.43, 0.05]
+
+# Esc: Android Back opens the pause menu.
+[[bind]]
+type = "android_key"
+key = "Esc"
+android = "BACK"
